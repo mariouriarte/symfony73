@@ -16,7 +16,7 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
     networks:
-      - ${APPNAME}-network
+      - symfony73-network
     volumes:
       - ./:/appdata/www
 
@@ -31,7 +31,7 @@ services:
     links:
       - app
     networks:
-      - ${APPNAME}-network
+      - symfony73-network
     depends_on:
       - app
 
@@ -59,13 +59,13 @@ services:
       TZ: 'America/La_Paz'
       PGTZ: 'America/La_Paz'
     volumes:
-      - pgsql-${APPNAME}-data:/var/lib/postgresql/data
+      - pgsql-symfony73-data:/var/lib/postgresql/data
     networks:
-      - ${APPNAME}-network
+      - symfony73-network
 
 networks:
-  ${APPNAME}-network:
+  symfony73-network:
     external: true
 
 volumes:
-  pgsql-${APPNAME}-data:
+  pgsql-symfony73-data:

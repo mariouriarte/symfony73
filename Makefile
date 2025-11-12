@@ -3,6 +3,7 @@
 UID = $(shell id -u)
 APPNAME=
 DOCKER_BE = ${APPNAME}-app
+export APPNAME
 
 help: ## Show this help message
 	@echo '${APPNAME} usage: make [target]'
